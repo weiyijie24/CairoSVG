@@ -37,6 +37,20 @@ def test_formats(format_name):
     assert content.startswith(MAGIC_NUMBERS[format_name])
 
 
+def test_flow_root():
+    """A legacy flow region defines a text area, not a visible shape."""
+    svg = b'''<svg xmlns="http://www.w3.org/2000/svg" width="8" height="4">
+      <rect width="8" height="4" fill="white"/>
+      %s
+      <rect x="4" width="4" height="4" fill="red"/>
+    </svg>'''
+    flow_root = b'''<flowRoot>
+      <flowRegion><rect width="4" height="4"/></flowRegion>
+      <flowPara/>
+    </flowRoot>'''
+    assert svg2png(svg % flow_root) == svg2png(svg % b'')
+
+
 def read_file(filename):
     """Shortcut to return the whole content of a file as a byte string."""
     with open(filename, 'rb') as file_object:

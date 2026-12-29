@@ -75,8 +75,8 @@ PATH_TAGS = frozenset((
     'circle', 'ellipse', 'line', 'path', 'polygon', 'polyline', 'rect'))
 
 INVISIBLE_TAGS = frozenset((
-    'clipPath', 'filter', 'linearGradient', 'marker', 'mask', 'pattern',
-    'radialGradient', 'symbol'))
+    'clipPath', 'filter', 'flowRoot', 'linearGradient', 'marker', 'mask',
+    'pattern', 'radialGradient', 'symbol'))
 
 
 class Surface(object):
